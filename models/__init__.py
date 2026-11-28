@@ -54,12 +54,12 @@ class ModuleRegistery:
             fp32_model_paths = [ret_onnx]
         else:
             for r in ret_onnx:
-                if "int8" in r:
+                if "int8bq" in r:
+                    int8bq_model_paths.append([r])
+                elif "int8" in r:
                     int8_model_paths.append([r])
                 elif "fp16" in r: # exclude fp16 for now
                     fp16_model_paths.append([r])
-                elif "blocked" in r:
-                    int8bq_model_paths.append([r])
                 else:
                     fp32_model_paths.append([r])
         # caffe
