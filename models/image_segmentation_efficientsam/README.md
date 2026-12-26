@@ -5,11 +5,11 @@ EfficientSAM: Leveraged Masked Image Pretraining for Efficient Segment Anything
 Notes:
 - The current implementation of the EfficientSAM demo uses the EfficientSAM-Ti model, which is specifically tailored for scenarios requiring higher speed and lightweight.
 - image_segmentation_efficientsam_ti_2024may.onnx(supports only single point infering)
-  - MD5 value: 117d6a6cac60039a20b399cc133c2a60
-  - SHA-256 value: e3957d2cd1422855f350aa7b044f47f5b3eafada64b5904ed330b696229e2943
+  - MD5 value: 454fd5443730805d2198c67b63f4ccaa
+  - SHA-256 value: da7969c5f1d9a47856acfcfaace5de83ae2746af1cd71a59e948870af73e44c2
 - image_segmentation_efficientsam_ti_2025april.onnx
-  - MD5 value: f23cecbb344547c960c933ff454536a3
-  - SHA-256 value: 4eb496e0a7259d435b49b66faf1754aa45a5c382a34558ddda9a8c6fe5915d77
+  - MD5 value: 2208ddfcdc1bfd95be95cafbf4c3e0d0
+  - SHA-256 value: a78ff5698a8a616f6acc1150808f7da94dda07ba20049c47a479d8fc67e524d7
 - image_segmentation_efficientsam_ti_2025april_int8.onnx
   - MD5 value: a1164f44b0495b82e9807c7256e95a50
   - SHA-256 value: 5ecc8d59a2802c32246e68553e1cf8ce74cf74ba707b84f206eb9181ff774b4e
