@@ -22,6 +22,7 @@ Supported datasets:
 - [ICDAR](#icdar2003)
 - [IIIT5K](#iiit5k)
 - [Mini Supervisely](#mini-supervisely)
+- [BoofCV](#boofcv)
 
 ## ImageNet
 
@@ -225,4 +226,46 @@ Run evaluation on quantized model with the following command :
 
 ```shell
 python eval.py -m pphumanseg_q -d mini_supervisely -dr /path/to/pphumanseg
+```
+
+## BoofCV
+
+Evaluate WeChatQRCode using the [BoofCV QR code detection dataset](https://boofcv.org/notwiki/regression/fiducial/qrcodes_v3.zip)
+recommended by the [OpenCV QR code benchmark](https://github.com/opencv/opencv_benchmarks/tree/develop/qr_codes).
+Extract the archive and use the `qrcodes/detection` directory containing
+category subdirectories with the images and their corresponding `.txt`
+quadrangle annotations.
+
+Install OpenCV with the contrib modules (the Zoo's Caffe model wrapper uses
+the four-file WeChatQRCode constructor in OpenCV 4.x) and the evaluation
+dependencies in a clean environment:
+
+```sh
+python -m pip install "opencv-contrib-python-headless<5" tqdm scipy scikit-learn lmdb
+```
+
+From the repository root, fetch the required weights with Git LFS:
+
+```sh
+git lfs pull --include="models/qrcode_wechatqrcode/*.caffemodel" --exclude=""
+cd tools/eval
+python eval.py -m wechatqrcode -d boofcv -dr /path/to/qrcodes/detection
+```
+
+The evaluator follows the reference benchmark's default L2 error threshold
+of 20 over the eight corner coordinates, considering cyclic permutations and
+both corner winding orders. It reports per-category and overall detection
+coverage (annotated QR codes with a prediction within the threshold) and
+decoding coverage (annotated QR codes matched to a non-empty decoded string).
+These are ground-truth-based coverage rates, not false-positive precision or
+exact payload accuracy: the annotations supply corners, not decoded payloads.
+
+The current Zoo WeChatQRCode uses Caffe detector and super-resolution models.
+There are no FP16 or INT8 ONNX variants of this model in the Zoo; this
+evaluation reports the existing Caffe model's CPU baseline only.
+
+Run the dataset evaluator's tests from `tools/eval`:
+
+```sh
+python -m unittest discover -s tests -p test_boofcv.py
 ```
